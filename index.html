@@ -3,60 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
-  <meta name="description" content="Retrouve Loop sur Discord et découvre ses applications et créations.">
-  <title>Loop — Applications & créations</title>
+  <meta name="theme-color" content="#0e1511">
+  <meta name="description" content="Les applications et créations Apple de Loop.">
+  <title>Loop — Applications et créations</title>
   <style>
-    :root{color-scheme:dark;--bg:#101014;--panel:#18181f;--muted:#a5a5b2;--text:#f6f4fa;--violet:#a78bfa;--line:#2b2934}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30224c 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.top{padding:26px 0;color:#d9d4e4;font-weight:700;letter-spacing:.04em}.top span{color:var(--violet)}
-    .hero{text-align:center;padding:82px 0 62px}.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:7px 13px;border:1px solid #43365e;border-radius:99px;color:#d8cafa;background:#211a2e;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#a78bfa;box-shadow:0 0 14px #a78bfa}
-    h1{font-size:clamp(42px,8vw,76px);line-height:1.03;letter-spacing:-.055em;margin:24px 0 18px}.hero p{max-width:580px;margin:0 auto;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:12px;font-weight:700;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.primary{background:var(--violet);color:#171220}.secondary{border:1px solid #484451;background:#1b1a21}.icon{font-size:18px}
-    section{padding:18px 0 74px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-head h2{font-size:26px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);margin:0;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1c1b23,#15151a);min-height:230px;display:flex;flex-direction:column}.badge{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#302444;color:#d4c2ff;font-size:21px}.card h3{margin:18px 0 5px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.card .btn{margin-top:auto;align-self:flex-start;padding:10px 14px;font-size:14px}.tag{font-size:11px;color:#c7b4ef;text-transform:uppercase;letter-spacing:.1em;margin-top:13px}.footer{padding:23px 0 36px;border-top:1px solid var(--line);color:#858390;font-size:13px;text-align:center}
-    @media(max-width:600px){.hero{padding:58px 0 48px}.hero p{font-size:16px}.section-head{display:block}.section-head p{margin-top:4px}}
+    :root {
+      color-scheme: dark;
+      --color-background: #0e1511;
+      --color-surface: #162019;
+      --color-text: #f0f3e7;
+      --color-muted: #b7c1b2;
+      --color-accent: #cff66b;
+      --color-line: #37463a;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: Georgia, "Times New Roman", serif;
+      --content-width: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font: 16px/1.6 var(--font-body);
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+    .wrap { width: min(var(--content-width), calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .wordmark { font-weight: 750; font-size: 19px; letter-spacing: -.04em; text-decoration: none; }
+    .social-nav { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px 22px; }
+    .social-nav a { color: var(--color-muted); font-size: 14px; text-decoration: none; }
+    .social-nav a:hover, .footer a:hover { color: var(--color-accent); }
+    .hero { padding-block: clamp(72px, 12vh, 136px) 90px; }
+    h1 {
+      max-width: 920px;
+      margin: 0;
+      font: 400 clamp(58px, 9.2vw, 122px)/.94 var(--font-display);
+      letter-spacing: -.035em;
+      overflow-wrap: break-word;
+    }
+    .hero-copy {
+      max-width: 570px;
+      margin: 28px 0 0;
+      color: var(--color-muted);
+      font-size: clamp(17px, 2vw, 20px);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 17px;
+      border: 1px solid var(--color-line);
+      border-radius: 3px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .button-primary { background: var(--color-accent); border-color: var(--color-accent); color: #172010; }
+    .button-primary:hover { background: var(--color-text); border-color: var(--color-text); }
+    .button-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .projects { padding-block: 0 100px; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 0 16px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; }
+    .section-heading p { margin: 0; color: var(--color-muted); font-size: 14px; }
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(185px, .34fr) auto;
+      align-items: center;
+      gap: 28px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .project-name { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; }
+    .project-description { max-width: 660px; margin: 6px 0 0; color: var(--color-muted); font-size: 15px; }
+    .project-status { color: var(--color-accent); font-size: 14px; }
+    .project-link { white-space: nowrap; color: var(--color-text); font-size: 14px; font-weight: 650; }
+    .project-link:hover { color: var(--color-accent); }
+    .footer { border-top: 1px solid var(--color-line); padding-block: 25px 36px; color: var(--color-muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+    .footer p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer a { text-decoration: none; }
+    @media (max-width: 720px) {
+      .wrap { width: min(var(--content-width), calc(100% - 36px)); }
+      .topbar { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; gap: 12px; }
+      .social-nav { justify-content: flex-start; gap: 8px 18px; }
+      .hero { padding-block: 74px 72px; }
+      .project-row { grid-template-columns: 1fr auto; gap: 12px 18px; }
+      .project-info { grid-column: 1 / -1; }
+      .project-status { grid-column: 1; grid-row: 2; }
+      .project-link { grid-column: 2; grid-row: 2; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+    }
+    @media (max-width: 440px) {
+      .project-row { grid-template-columns: 1fr; gap: 10px; }
+      .project-info, .project-status, .project-link { grid-column: 1; grid-row: auto; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header class="top wrap"><span>✦</span> LOOP</header>
-  <main>
-    <div class="hero wrap">
-      <div class="eyebrow"><span class="dot"></span> Bienvenue dans mon univers</div>
-      <h1>Mes applications<br>& créations</h1>
-      <p>Découvre mes projets, télécharge mes créations et viens discuter avec la communauté.</p>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#top" aria-label="Loop, accueil">Loop</a>
+    <nav class="social-nav" aria-label="Réseaux de Loop">
+      <a href="https://github.com/yanisbouziou">GitHub</a>
+      <a href="https://www.youtube.com/@Loop7936">YouTube</a>
+      <a href="https://www.tiktok.com/@loop7936">TikTok</a>
+      <a href="https://www.instagram.com/loop_7936/">Instagram</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <h1 id="page-title">Des outils Apple faits par Loop.</h1>
+      <p class="hero-copy">Apps macOS en développement, tweak iOS archivé, et les coulisses sur Discord.</p>
       <div class="actions">
-        <a class="btn primary" href="https://discord.gg/Be2PPcU3dA"><span class="icon">◈</span> Rejoindre mon Discord</a>
-        <a class="btn secondary" href="#applications"><span class="icon">↓</span> Découvrir les projets</a>
-        <a class="btn secondary" href="https://github.com/yanisbouziou"><span class="icon">⌘</span> Mon GitHub</a>
-        <a class="btn secondary" href="https://www.youtube.com/@Loop7936"><span class="icon">▶</span> YouTube</a>
-        <a class="btn secondary" href="https://www.tiktok.com/@loop7936"><span class="icon">♪</span> TikTok</a>
-        <a class="btn secondary" href="https://www.instagram.com/loop_7936/"><span class="icon">◎</span> Instagram</a>
-      </div>
-    </div>
-    <section id="applications" class="wrap">
-      <div class="section-head"><h2>Mes projets</h2><p>Applications et créations disponibles sur GitHub.</p></div>
-      <div class="grid">
-        <article class="card">
-          <div class="badge">🔴</div><span class="tag">iOS · Jailbreak · Discontinued</span>
-          <h3>RedSettings</h3>
-          <p>RedSettings est discontinued et n’est plus maintenu. Sa dernière version est conservée ici pour les utilisateurs d’iOS 15+ avec Dopamine Rootless.</p>
-          <a class="btn secondary" href="https://github.com/yanisbouziou/yanisrepo/raw/refs/heads/main/debs/com.yanis.redsettings_4.0.1-1+debug_iphoneos-arm64.deb">Télécharger la dernière version (archive) <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="card">
-          <div class="badge">⌘</div><span class="tag">macOS · Bêta · presque final</span>
-          <h3>AppleVault</h3>
-          <p>En bêta presque finale : organise une collection d’appareils Apple avec des fiches, des réparations, des statistiques et des sauvegardes.</p>
-          <a class="btn secondary" href="https://github.com/yanisbouziou/AppleVault/releases/latest">Télécharger la dernière version <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="card">
-          <div class="badge">⚡</div><span class="tag">macOS · Alpha test</span>
-          <h3>Linky Monitor</h3>
-          <p>En alpha test : consulte et compare l’historique de consommation quotidienne de ton compteur Linky.</p>
-          <a class="btn secondary" href="https://github.com/yanisbouziou/Linky-Monitor">Voir le projet sur GitHub <span aria-hidden="true">↗</span></a>
-        </article>
+        <a class="button button-primary" href="#projets">Explorer les projets</a>
+        <a class="button button-secondary" href="https://discord.gg/Be2PPcU3dA">Rejoindre Discord</a>
       </div>
     </section>
+    <section class="projects wrap" id="projets" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Mes projets</h2>
+        <p>Applications et créations, avec leur statut actuel.</p>
+      </div>
+      <article class="project-row">
+        <div class="project-info">
+          <h3 class="project-name">RedSettings</h3>
+          <p class="project-description">Thème rouge pour l’app Réglages, compatible iOS 15+ avec Dopamine Rootless. Ce projet est discontinued et n’est plus maintenu.</p>
+        </div>
+        <p class="project-status">Discontinued</p>
+        <a class="project-link" href="https://github.com/yanisbouziou/yanisrepo/raw/refs/heads/main/debs/com.yanis.redsettings_4.0.1-1+debug_iphoneos-arm64.deb">Télécharger l’archive</a>
+      </article>
+      <article class="project-row">
+        <div class="project-info">
+          <h3 class="project-name">AppleVault</h3>
+          <p class="project-description">Organise une collection d’appareils Apple avec des fiches, des réparations, des statistiques et des sauvegardes.</p>
+        </div>
+        <p class="project-status">Bêta, presque finale</p>
+        <a class="project-link" href="https://github.com/yanisbouziou/AppleVault/releases/latest">Télécharger la bêta</a>
+      </article>
+      <article class="project-row">
+        <div class="project-info">
+          <h3 class="project-name">Linky Monitor</h3>
+          <p class="project-description">Consulte et compare l’historique de consommation quotidienne de ton compteur Linky.</p>
+        </div>
+        <p class="project-status">Alpha test</p>
+        <a class="project-link" href="https://github.com/yanisbouziou/Linky-Monitor">Voir le projet</a>
+      </article>
+    </section>
   </main>
-  <footer class="footer"><div class="wrap">© <span id="year"></span> Loop</div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <p>© <span id="year"></span> Loop</p>
+      <div class="footer-links">
+        <a href="https://github.com/yanisbouziou">Code source sur GitHub</a>
+        <a href="https://discord.gg/Be2PPcU3dA">Communauté Discord</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
